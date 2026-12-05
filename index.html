@@ -3,413 +3,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EasyHype — Premium SMM</title>
+    <title>EasyHype — Панель управления</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #050508;
-            --bg-gradient: radial-gradient(circle at top right, rgba(255, 0, 127, 0.08), transparent 40%),
-                           radial-gradient(circle at bottom left, rgba(120, 0, 255, 0.06), transparent 40%);
-            --surface: rgba(18, 18, 24, 0.75);
-            --surface-hover: rgba(28, 28, 36, 0.85);
-            --surface-border: rgba(255, 255, 255, 0.08);
-            --surface-border-hover: rgba(255, 0, 127, 0.3);
-            
+            --bg-gradient: radial-gradient(circle at top right, rgba(255, 0, 127, 0.08), transparent 40%);
+            --surface: #111116;
+            --surface-hover: #1a1a22;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 0, 127, 0.4);
             --primary: #ff007f;
-            --primary-glow: rgba(255, 0, 127, 0.25);
-            --accent: #7000ff;
-            
+            --primary-glow: rgba(255, 0, 127, 0.2);
             --text-main: #ffffff;
             --text-muted: #8b8b9a;
-            
-            --radius-xl: 28px;
-            --radius-lg: 20px;
-            --radius-md: 14px;
-            
+            --radius: 12px;
             --font: 'Inter', sans-serif;
             --font-display: 'Manrope', sans-serif;
-            --transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition: 0.3s ease;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
         body {
-            background-color: var(--bg);
+            background: var(--bg);
             background-image: var(--bg-gradient);
             background-attachment: fixed;
             color: var(--text-main);
             font-family: var(--font);
-            min-height: 100vh;
-            overflow-x: hidden;
             line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
         }
-
-        /* Анимации */
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes toastIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 
         /* Навигация */
         .navbar {
-            position: fixed; top: 0; left: 0; right: 0; height: 72px;
-            display: flex; justify-content: center; z-index: 1000;
-            background: rgba(5, 5, 8, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--surface-border); transition: var(--transition);
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(5, 5, 8, 0.8); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); z-index: 1000;
+            display: flex; justify-content: center;
         }
-        .navbar.scrolled { background: rgba(5, 5, 8, 0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-
-        .nav-content {
-            width: 100%; max-width: 1200px; padding: 0 24px;
+        .nav-inner {
+            width: 100%; max-width: 1400px; padding: 0 24px;
             display: flex; justify-content: space-between; align-items: center;
         }
-
-        .logo {
-            font-family: var(--font-display); font-size: 20px; font-weight: 800;
-            display: flex; align-items: center; gap: 10px; cursor: pointer;
-        }
-        .logo-icon {
-            width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 8px; display: flex; justify-content: center; align-items: center;
-            font-size: 16px; box-shadow: 0 0 20px var(--primary-glow);
-        }
-
-        .nav-links { display: flex; gap: 32px; }
-        .nav-link {
-            color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500;
-            transition: var(--transition); cursor: pointer; position: relative;
-        }
+        .logo { font-family: var(--font-display); font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 28px; height: 28px; background: var(--primary); border-radius: 6px; display: flex; justify-content: center; align-items: center; font-size: 14px; box-shadow: 0 0 15px var(--primary-glow); }
+        
+        .nav-links { display: flex; gap: 24px; }
+        .nav-link { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: var(--transition); }
         .nav-link:hover, .nav-link.active { color: var(--text-main); }
-        .nav-link.active::after {
-            content: ''; position: absolute; bottom: -8px; left: 0; width: 100%; height: 2px;
-            background: var(--primary); border-radius: 2px;
-        }
 
-        .user-pill {
-            display: flex; align-items: center; gap: 10px;
-            background: var(--surface); padding: 6px 16px 6px 6px;
-            border-radius: 50px; border: 1px solid var(--surface-border);
-            cursor: pointer; transition: var(--transition);
+        .user-area { display: flex; align-items: center; gap: 16px; }
+        .balance-badge { background: rgba(255, 255, 255, 0.05); padding: 6px 12px; border-radius: 20px; font-weight: 600; font-size: 14px; border: 1px solid var(--border); }
+        .balance-badge span { color: var(--primary); }
+        .avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #ff5e00); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 13px; cursor: pointer; }
+
+        /* Основной контент */
+        .main-container { max-width: 1400px; margin: 0 auto; padding: 88px 24px 40px; display: flex; gap: 24px; }
+        
+        /* Боковая панель (Категории) */
+        .sidebar { width: 240px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; }
+        .sidebar-title { font-size: 12px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 8px; padding-left: 12px; font-weight: 600; }
+        .category-btn {
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+            background: transparent; border: 1px solid transparent; border-radius: var(--radius);
+            color: var(--text-muted); font-size: 14px; font-weight: 500; cursor: pointer; transition: var(--transition);
+            text-align: left; font-family: var(--font);
         }
-        .user-pill:hover { background: var(--surface-hover); border-color: var(--surface-border-hover); }
-        .avatar {
-            width: 32px; height: 32px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), #ff5e00);
+        .category-btn:hover { background: rgba(255, 255, 255, 0.03); color: var(--text-main); }
+        .category-btn.active { background: rgba(255, 0, 127, 0.1); color: var(--primary); border-color: rgba(255, 0, 127, 0.2); }
+        .category-icon { font-size: 16px; width: 20px; text-align: center; }
+
+        /* Рабочая область */
+        .content-area { flex-grow: 1; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+        /* Верхняя панель поиска и инфо */
+        .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .search-box { position: relative; flex-grow: 1; max-width: 400px; }
+        .search-input {
+            width: 100%; padding: 12px 16px 12px 40px; background: var(--surface);
+            border: 1px solid var(--border); border-radius: var(--radius);
+            color: #fff; font-family: var(--font); font-size: 14px; outline: none; transition: var(--transition);
+        }
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-glow); }
+        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
+
+        /* Таблица услуг */
+        .services-table-wrapper {
+            background: var(--surface); border-radius: var(--radius);
+            border: 1px solid var(--border); overflow: hidden;
+        }
+        .services-table { width: 100%; border-collapse: collapse; text-align: left; }
+        
+        .services-table th {
+            padding: 14px 20px; font-size: 12px; text-transform: uppercase;
+            color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .services-table td {
+            padding: 16px 20px; font-size: 14px; border-bottom: 1px solid var(--border); vertical-align: middle;
+        }
+        .services-table tr { transition: var(--transition); }
+        .services-table tr:hover { background: rgba(255, 255, 255, 0.02); }
+        .services-table tr:last-child td { border-bottom: none; }
+
+        .service-title { font-weight: 500; margin-bottom: 4px; }
+        .service-desc { font-size: 12px; color: var(--text-muted); }
+        
+        .price-col { font-family: var(--font-display); font-weight: 700; white-space: nowrap; }
+        .minmax-col { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+        .btn-order {
+            padding: 8px 16px; background: transparent; color: var(--primary);
+            border: 1px solid var(--primary); border-radius: 8px;
+            font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition);
+            white-space: nowrap;
+        }
+        .btn-order:hover { background: var(--primary); color: #fff; box-shadow: 0 0 15px var(--primary-glow); }
+
+        /* Модальное окно */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
             display: flex; justify-content: center; align-items: center;
-            font-weight: 700; font-size: 13px;
+            z-index: 2000; opacity: 0; pointer-events: none; transition: var(--transition);
         }
-        .user-balance { font-size: 14px; font-weight: 600; font-family: var(--font-display); }
-
-        /* Контент */
-        .container {
-            width: 100%; max-width: 1200px; margin: 0 auto;
-            padding: 100px 24px 60px; display: flex; flex-direction: column; gap: 32px;
-            position: relative; z-index: 1;
-        }
-
-        /* Приветствие и баланс */
-        .welcome-row {
-            display: flex; justify-content: space-between; align-items: flex-end;
-            flex-wrap: wrap; gap: 20px;
-            animation: fadeUp 0.6s ease-out;
-        }
-        .welcome-text h1 {
-            font-family: var(--font-display); font-size: 32px; font-weight: 800;
-            letter-spacing: -0.5px; margin-bottom: 4px;
-        }
-        .welcome-text p { color: var(--text-muted); font-size: 14px; }
-
-        .balance-pill {
-            display: flex; align-items: center; gap: 12px;
-            background: var(--surface); padding: 10px 20px;
-            border-radius: var(--radius-lg); border: 1px solid var(--surface-border);
-            backdrop-filter: blur(10px);
-        }
-        .balance-pill .label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-        .balance-pill .value { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
-        .balance-pill .value span { color: var(--primary); }
-
-        /* Сетка популярных услуг (Компактная) */
-        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .section-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-        .section-title::before { content: '◆'; color: var(--primary); font-size: 12px; }
-
-        .services-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
-            animation: fadeUp 0.6s ease-out 0.1s both;
-        }
-
-        .service-card {
-            background: var(--surface); border-radius: var(--radius-lg); padding: 20px;
-            border: 1px solid var(--surface-border); cursor: pointer;
-            transition: var(--transition); position: relative; overflow: hidden;
-            backdrop-filter: blur(20px); display: flex; flex-direction: column; gap: 12px;
-        }
-        .service-card:hover {
-            background: var(--surface-hover); transform: translateY(-4px);
-            border-color: var(--surface-border-hover);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 15px var(--primary-glow);
-        }
-
-        .service-icon {
-            width: 40px; height: 40px; background: rgba(255, 255, 255, 0.03);
-            border-radius: 10px; display: flex; justify-content: center; align-items: center;
-            font-size: 18px; color: var(--primary); border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .service-name { font-size: 15px; font-weight: 600; }
-        .service-price { font-size: 13px; color: var(--text-muted); }
-        .service-price span { color: var(--text-main); font-weight: 500; }
-
-        /* Форма быстрого заказа (В центре внимания) */
-        .quick-order-card {
-            background: var(--surface); border-radius: var(--radius-xl); padding: 28px;
-            border: 1px solid var(--surface-border); position: relative; overflow: hidden;
-            animation: fadeUp 0.6s ease-out 0.2s both;
-            backdrop-filter: blur(20px);
-        }
-        .quick-order-card::before {
-            content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px;
-            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
-            z-index: 0; pointer-events: none; filter: blur(30px);
-        }
-        .quick-order-content { position: relative; z-index: 1; }
-
-        .order-form { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
         
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .modal {
+            background: var(--surface); border-radius: var(--radius);
+            border: 1px solid var(--border); width: 100%; max-width: 500px;
+            padding: 24px; transform: translateY(20px); transition: var(--transition);
+            position: relative;
+        }
+        .modal-overlay.active .modal { transform: translateY(0); }
         
-        .form-group { display: flex; flex-direction: column; gap: 6px; }
-        .form-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-left: 4px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+        .modal-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+        .modal-close { background: rgba(255,255,255,0.05); border: none; color: var(--text-muted); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; justify-content: center; align-items: center; }
+        .modal-close:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .form-control {
+            width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border); border-radius: 8px; color: #fff;
+            font-family: var(--font); font-size: 14px; outline: none;
+        }
+        .form-control:focus { border-color: var(--primary); }
         
-        .form-input, .form-select {
-            width: 100%; padding: 14px 16px;
-            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
-            border-radius: var(--radius-md); color: #fff; font-family: var(--font); font-size: 14px;
-            outline: none; transition: var(--transition);
-            appearance: none; -webkit-appearance: none;
+        .total-box { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+        .total-box span:first-child { color: var(--text-muted); font-size: 14px; }
+        .total-box span:last-child { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+        
+        .btn-submit {
+            width: 100%; padding: 14px; background: var(--primary); color: #fff;
+            border: none; border-radius: 8px; font-weight: 600; font-size: 15px;
+            margin-top: 16px; cursor: pointer; transition: var(--transition);
         }
-        .form-input:focus, .form-select:focus {
-            border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); background: rgba(255,255,255,0.05);
-        }
-        .form-select {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238b8b9a' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
-            background-repeat: no-repeat; background-position: right 16px center; cursor: pointer;
-        }
-        .form-select option { background: #1a1a24; color: #fff; }
-
-        .order-total {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 16px; background: rgba(255, 255, 255, 0.02);
-            border-radius: var(--radius-md); border: 1px dashed var(--surface-border);
-            margin-top: 8px;
-        }
-        .order-total .label { font-size: 14px; color: var(--text-muted); }
-        .order-total .amount { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
-
-        .btn {
-            padding: 14px 24px; border-radius: var(--radius-md); border: none;
-            font-family: var(--font); font-size: 14px; font-weight: 600;
-            cursor: pointer; transition: var(--transition);
-            display: flex; justify-content: center; align-items: center; gap: 8px;
-        }
-        .btn-primary {
-            background: var(--primary); color: #fff; box-shadow: 0 4px 20px var(--primary-glow);
-            margin-top: 8px; width: 100%;
-        }
-        .btn-primary:hover { background: #ff3399; transform: translateY(-2px); box-shadow: 0 8px 30px var(--primary-glow); }
-
-        /* Мини-статистика */
-        .stats-row {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-            animation: fadeUp 0.6s ease-out 0.3s both;
-        }
-        .stat-box {
-            background: var(--surface); border-radius: var(--radius-lg); padding: 16px;
-            border: 1px solid var(--surface-border); text-align: center;
-        }
-        .stat-box .num { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 2px; }
-        .stat-box .desc { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-submit:hover { background: #ff3399; box-shadow: 0 0 20px var(--primary-glow); }
 
         /* Уведомления */
         .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 3000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
         .toast {
-            background: var(--surface); border: 1px solid var(--surface-border);
-            padding: 14px 20px; border-radius: var(--radius-md);
-            color: #fff; font-size: 14px; font-weight: 500;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            display: flex; align-items: center; gap: 10px;
-            animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            backdrop-filter: blur(20px); pointer-events: all;
+            background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+            padding: 16px; border-radius: 8px; color: #fff; font-size: 14px; font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: slideIn 0.3s forwards;
         }
-        .toast-icon { color: var(--primary); font-size: 18px; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
         /* Адаптивность */
         @media (max-width: 900px) {
-            .nav-links { display: none; }
-            .container { padding: 90px 20px 40px; gap: 24px; }
-            .welcome-row { flex-direction: column; align-items: flex-start; }
-            .balance-pill { width: 100%; justify-content: space-between; }
+            .main-container { flex-direction: column; padding-top: 80px; }
+            .sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding-bottom: 8px; gap: 8px; }
+            .category-btn { white-space: nowrap; padding: 8px 16px; }
+            .services-table th:nth-child(3), .services-table td:nth-child(3) { display: none; } /* Скрываем мин/макс на телефоне */
         }
-
         @media (max-width: 600px) {
-            .form-row { grid-template-columns: 1fr; }
-            .services-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-            .service-card { padding: 16px; }
-            .service-name { font-size: 13px; }
-            .service-price { font-size: 12px; }
-            .quick-order-card { padding: 20px; }
-            .stats-row { grid-template-columns: 1fr; gap: 12px; }
-            .stat-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
-            .stat-box .num { margin-bottom: 0; }
+            .nav-links { display: none; }
+            .services-table th:nth-child(4), .services-table td:nth-child(4) { display: none; } /* Скрываем цену за 1к */
+            .services-table td { padding: 12px 16px; }
+            .search-box { max-width: 100%; }
         }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
     </style>
 </head>
 <body>
 
-    <nav class="navbar" id="navbar">
-        <div class="nav-content">
-            <div class="logo">
-                <div class="logo-icon">◆</div>
-                EasyHype
-            </div>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="logo"><div class="logo-icon">◆</div> EasyHype</div>
             <div class="nav-links">
-                <a class="nav-link active">Панель</a>
-                <a class="nav-link" onclick="showToast('Раздел в разработке')">Заказы</a>
-                <a class="nav-link" onclick="showToast('Раздел в разработке')">Поддержка</a>
+                <a class="nav-link active">Новый заказ</a>
+                <a class="nav-link" onclick="showToast('Раздел в разработке')">Мои заказы</a>
+                <a class="nav-link" onclick="showToast('Раздел в разработке')">История</a>
             </div>
-            <div class="user-pill" onclick="showToast('Профиль')">
-                <div class="avatar">A</div>
-                <div class="user-balance">1 500 ₽</div>
+            <div class="user-area">
+                <div class="balance-badge">Баланс: <span>1 500 ₽</span></div>
+                <div class="avatar" onclick="showToast('Профиль')">A</div>
             </div>
         </div>
     </nav>
 
-    <main class="container">
+    <div class="main-container">
         
-        <!-- Приветствие -->
-        <div class="welcome-row">
-            <div class="welcome-text">
-                <h1>Привет, Admin 👋</h1>
-                <p>Готовы к новым вершинам?</p>
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="sidebar-title">Категории</div>
+            <button class="category-btn active" onclick="selectCategory(this)">
+                <span class="category-icon">✦</span> Все услуги
+            </button>
+            <button class="category-btn" onclick="selectCategory(this)">
+                <span class="category-icon">✈️</span> Telegram
+            </button>
+            <button class="category-btn" onclick="selectCategory(this)">
+                <span class="category-icon">📸</span> Instagram
+            </button>
+            <button class="category-btn" onclick="selectCategory(this)">
+                <span class="category-icon">🎵</span> TikTok
+            </button>
+            <button class="category-btn" onclick="selectCategory(this)">
+                <span class="category-icon">▶️</span> YouTube
+            </button>
+            <button class="category-btn" onclick="selectCategory(this)">
+                <span class="category-icon">🛡️</span> VK
+            </button>
+        </aside>
+
+        <!-- Рабочая область -->
+        <main class="content-area">
+            
+            <div class="top-bar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" placeholder="Поиск по названию услуги...">
+                </div>
+                <div style="font-size: 13px; color: var(--text-muted);">Найдено: <span style="color:#fff;">4</span> услуги</div>
             </div>
-            <div class="balance-pill">
-                <span class="label">Баланс</span>
-                <span class="value"><span>1 500</span> ₽</span>
+
+            <!-- Таблица услуг -->
+            <div class="services-table-wrapper">
+                <table class="services-table">
+                    <thead>
+                        <tr>
+                            <th>Услуга</th>
+                            <th>Цена за 1000</th>
+                            <th>Мин / Макс</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="service-title">Подписчики [Живые]</div>
+                                <div class="service-desc">Гарантия 30 дней, списание 0%</div>
+                            </td>
+                            <td class="price-col">500 ₽</td>
+                            <td class="minmax-col">10 / 10 000</td>
+                            <td style="text-align: right;">
+                                <button class="btn-order" onclick="openOrderModal('Подписчики [Живые]', 0.50)">Заказать</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-title">Просмотры постов [Мгновенно]</div>
+                                <div class="service-desc">Без списаний, быстрый старт</div>
+                            </td>
+                            <td class="price-col">50 ₽</td>
+                            <td class="minmax-col">100 / 50 000</td>
+                            <td style="text-align: right;">
+                                <button class="btn-order" onclick="openOrderModal('Просмотры постов', 0.05)">Заказать</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-title">Реакции 👍</div>
+                                <div class="service-desc">Разные реакции, живые аккаунты</div>
+                            </td>
+                            <td class="price-col">100 ₽</td>
+                            <td class="minmax-col">50 / 5 000</td>
+                            <td style="text-align: right;">
+                                <button class="btn-order" onclick="openOrderModal('Реакции', 0.10)">Заказать</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="service-title">Репосты [Без списаний]</div>
+                                <div class="service-desc">Высокое качество, без ботов</div>
+                            </td>
+                            <td class="price-col">250 ₽</td>
+                            <td class="minmax-col">10 / 2 000</td>
+                            <td style="text-align: right;">
+                                <button class="btn-order" onclick="openOrderModal('Репосты', 0.25)">Заказать</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
+
+        </main>
+    </div>
+
+    <!-- Модалка оформления заказа -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title">Оформление заказа</div>
+                    <div style="font-size: 13px; color: var(--text-muted);" id="modalServiceName">Услуга</div>
+                </div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Ссылка на объект</label>
+                <input type="text" class="form-control" placeholder="https://t.me/username">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Количество</label>
+                <input type="number" class="form-control" id="orderQty" value="1000" oninput="calcTotal()">
+            </div>
+
+            <div class="total-box">
+                <span>Итого к списанию:</span>
+                <span id="modalTotal">500 ₽</span>
+            </div>
+
+            <button class="btn-submit" onclick="submitOrder()">Подтвердить и оплатить</button>
         </div>
-
-        <!-- Быстрый заказ (Главный блок) -->
-        <div class="quick-order-card">
-            <div class="quick-order-content">
-                <div class="section-title" style="margin-bottom: 4px;">Быстрый заказ</div>
-                <p style="font-size: 13px; color: var(--text-muted);">Выберите услугу и оформите заказ в пару кликов</p>
-                
-                <div class="order-form">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Услуга</label>
-                            <select class="form-select" id="serviceSelect" onchange="updatePrice()">
-                                <option value="0.5" data-min="100">Telegram Подписчики</option>
-                                <option value="0.1" data-min="50">Instagram Лайки</option>
-                                <option value="0.05" data-min="500">TikTok Просмотры</option>
-                                <option value="0.2" data-min="100">YouTube Просмотры</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Количество</label>
-                            <input type="number" class="form-input" id="quantityInput" value="1000" min="1" oninput="updatePrice()">
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Ссылка</label>
-                        <input type="text" class="form-input" placeholder="https://t.me/username или ссылка на пост">
-                    </div>
-
-                    <div class="order-total">
-                        <span class="label">Итого к оплате</span>
-                        <span class="amount" id="totalPrice">500 ₽</span>
-                    </div>
-
-                    <button class="btn btn-primary" onclick="placeOrder()">Оплатить с баланса</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Популярные услуги -->
-        <div>
-            <div class="section-header">
-                <div class="section-title">Популярное</div>
-            </div>
-            <div class="services-grid">
-                <div class="service-card" onclick="showToast('Выбрана услуга: Telegram Подписчики')">
-                    <div class="service-icon">✦</div>
-                    <div class="service-name">Telegram Подписчики</div>
-                    <div class="service-price">от <span>0.50 ₽</span> / шт</div>
-                </div>
-                <div class="service-card" onclick="showToast('Выбрана услуга: Instagram Лайки')">
-                    <div class="service-icon">✦</div>
-                    <div class="service-name">Instagram Лайки</div>
-                    <div class="service-price">от <span>0.10 ₽</span> / шт</div>
-                </div>
-                <div class="service-card" onclick="showToast('Выбрана услуга: TikTok Просмотры')">
-                    <div class="service-icon">✦</div>
-                    <div class="service-name">TikTok Просмотры</div>
-                    <div class="service-price">от <span>0.05 ₽</span> / шт</div>
-                </div>
-                <div class="service-card" onclick="showToast('Выбрана услуга: YouTube Просмотры')">
-                    <div class="service-icon">✦</div>
-                    <div class="service-name">YouTube Просмотры</div>
-                    <div class="service-price">от <span>0.20 ₽</span> / шт</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Статистика -->
-        <div class="stats-row">
-            <div class="stat-box">
-                <div class="num">24</div>
-                <div class="desc">Всего заказов</div>
-            </div>
-            <div class="stat-box">
-                <div class="num" style="color: var(--primary);">2</div>
-                <div class="desc">В работе</div>
-            </div>
-            <div class="stat-box">
-                <div class="num">22</div>
-                <div class="desc">Выполнено</div>
-            </div>
-        </div>
-
-    </main>
+    </div>
 
     <div class="toast-container" id="toastContainer"></div>
 
     <script>
-        // Логика калькулятора
-        function updatePrice() {
-            const select = document.getElementById('serviceSelect');
-            const qtyInput = document.getElementById('quantityInput');
-            const totalEl = document.getElementById('totalPrice');
-            
-            const pricePerUnit = parseFloat(select.value);
-            const qty = parseInt(qtyInput.value) || 0;
-            
-            const total = (pricePerUnit * qty).toFixed(2);
-            // Красивое форматирование (убираем лишние нули)
-            totalEl.textContent = parseFloat(total).toLocaleString('ru-RU') + ' ₽';
+        let currentPricePerUnit = 0.5;
+
+        // Выбор категории
+        function selectCategory(btn) {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            showToast('Категория изменена: ' + btn.innerText.trim());
         }
 
-        // Оформление заказа
-        function placeOrder() {
-            showToast('Заказ успешно создан! Ожидайте выполнения.');
-            // Здесь в будущем будет запрос к API
+        // Открытие модалки
+        function openOrderModal(serviceName, pricePerUnit) {
+            currentPricePerUnit = pricePerUnit;
+            document.getElementById('modalServiceName').innerText = serviceName;
+            document.getElementById('orderModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            calcTotal();
+        }
+
+        // Закрытие модалки
+        function closeModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Пересчет стоимости
+        function calcTotal() {
+            const qty = parseInt(document.getElementById('orderQty').value) || 0;
+            const total = (qty * currentPricePerUnit).toFixed(2);
+            document.getElementById('modalTotal').innerText = parseFloat(total).toLocaleString('ru-RU') + ' ₽';
+        }
+
+        // Отправка заказа
+        function submitOrder() {
+            closeModal();
+            showToast('Заказ успешно создан! Проверьте статус в разделе "Мои заказы"');
         }
 
         // Уведомления
@@ -417,28 +380,15 @@
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
             toast.className = 'toast';
-            toast.innerHTML = `<span class="toast-icon">◆</span> ${message}`;
+            toast.innerText = message;
             container.appendChild(toast);
 
             setTimeout(() => {
                 toast.style.opacity = '0';
-                toast.style.transform = 'translateY(10px)';
+                toast.style.transform = 'translateX(100%)';
                 setTimeout(() => toast.remove(), 300);
             }, 3000);
         }
-
-        // Эффект навигации при скролле
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 20) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Инициализация цены при загрузке
-        updatePrice();
     </script>
 </body>
 </html>
