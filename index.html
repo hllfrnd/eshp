@@ -3,474 +3,692 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EasyHype — Premium SMM</title>
+    <title>EasyHype — Premium SMM Panel</title>
+    <meta name="description" content="Современная панель для продвижения в социальных сетях">
+    
+    <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
+        /* ================= ПЕРЕМЕННЫЕ И СБРОС ================= */
         :root {
-            --bg: #0a0a0a;
-            --surface: #121212;
-            --surface-hover: #1a1a1a;
-            --surface-border: rgba(255, 255, 255, 0.05);
-            --primary: #ff007f; /* Цвет с картинки */
-            --primary-glow: rgba(255, 0, 127, 0.15);
+            --bg: #050508;
+            --bg-gradient: radial-gradient(circle at top right, rgba(255, 0, 127, 0.05), transparent 40%),
+                           radial-gradient(circle at bottom left, rgba(120, 0, 255, 0.05), transparent 40%);
+            --surface: rgba(18, 18, 24, 0.7);
+            --surface-hover: rgba(28, 28, 36, 0.8);
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --surface-border-hover: rgba(255, 0, 127, 0.3);
+            
+            --primary: #ff007f;
+            --primary-glow: rgba(255, 0, 127, 0.3);
+            --accent: #7000ff;
+            
             --text-main: #ffffff;
-            --text-muted: #8a8a8a;
+            --text-muted: #8b8b9a;
+            
+            --radius-xl: 32px;
             --radius-lg: 24px;
             --radius-md: 16px;
             --radius-sm: 12px;
-            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --font: 'Inter', sans-serif;
+            --font-display: 'Manrope', sans-serif;
+            --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        html { scroll-behavior: smooth; }
+        
         body {
             background-color: var(--bg);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
             color: var(--text-main);
             font-family: var(--font);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 20px;
             overflow-x: hidden;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Анимация появления */
+        /* ================= АНИМАЦИИ ================= */
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(40px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        @keyframes pulse {
+        
+        @keyframes pulseGlow {
             0% { box-shadow: 0 0 0 0 var(--primary-glow); }
-            70% { box-shadow: 0 0 0 15px rgba(255, 0, 127, 0); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 0, 127, 0); }
             100% { box-shadow: 0 0 0 0 rgba(255, 0, 127, 0); }
         }
 
-        .app-container {
-            width: 100%;
-            max-width: 420px; /* Компактность */
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            animation: fadeUp 0.6s ease-out;
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* --- Шапка --- */
-        header {
+        .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+        /* ================= ВЕРХНЯЯ НАВИГАЦИЯ ================= */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 84px;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+            background: rgba(5, 5, 8, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--surface-border);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(5, 5, 8, 0.85);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+        }
+
+        .nav-content {
+            width: 100%;
+            max-width: 1280px;
+            padding: 0 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 0;
         }
 
         .logo {
+            font-family: var(--font-display);
             font-size: 24px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: -0.5px;
             display: flex;
             align-items: center;
-            gap: 8px;
-        }
-
-        .logo span {
-            color: var(--primary);
-            font-size: 20px;
-        }
-
-        .user-profile {
-            display: flex;
-            align-items: center;
             gap: 12px;
-            background: var(--surface);
-            padding: 6px 12px 6px 6px;
-            border-radius: 50px;
-            border: 1px solid var(--surface-border);
             cursor: pointer;
             transition: var(--transition);
         }
+        .logo:hover { transform: scale(1.02); }
 
-        .user-profile:hover {
-            background: var(--surface-hover);
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            border-radius: 10px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 20px;
+            box-shadow: 0 0 25px var(--primary-glow);
         }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: var(--transition); border-radius: 2px;
+        }
+
+        .nav-link:hover, .nav-link.active { color: var(--text-main); }
+        .nav-link.active::after, .nav-link:hover::after { width: 100%; }
+
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+
+        .user-pill {
+            display: flex; align-items: center; gap: 12px;
+            background: var(--surface); padding: 8px 20px 8px 8px;
+            border-radius: 50px; border: 1px solid var(--surface-border);
+            cursor: pointer; transition: var(--transition);
+        }
+        .user-pill:hover { background: var(--surface-hover); border-color: var(--surface-border-hover); }
 
         .avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
+            width: 36px; height: 36px; border-radius: 50%;
             background: linear-gradient(135deg, var(--primary), #ff5e00);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: 600;
-            font-size: 14px;
+            display: flex; justify-content: center; align-items: center;
+            font-weight: 700; font-size: 15px;
         }
 
-        .user-info {
-            display: flex;
-            flex-direction: column;
+        .user-balance { font-size: 15px; font-weight: 600; font-family: var(--font-display); }
+
+        /* ================= КОНТЕНТ ================= */
+        .container {
+            width: 100%; max-width: 1280px; margin: 0 auto;
+            padding: 140px 32px 80px;
+            display: flex; flex-direction: column; gap: 48px;
+            position: relative; z-index: 1;
         }
 
-        .user-name {
-            font-size: 13px;
-            font-weight: 600;
+        .page-header {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            flex-wrap: wrap; gap: 24px;
         }
 
-        .user-balance {
-            font-size: 11px;
-            color: var(--text-muted);
+        .page-title h1 {
+            font-family: var(--font-display); font-size: 48px; font-weight: 800;
+            letter-spacing: -1.5px; margin-bottom: 12px;
+            background: linear-gradient(180deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
 
-        /* --- Главная карточка баланса --- */
-        .balance-card {
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            border: 1px solid var(--surface-border);
-            position: relative;
-            overflow: hidden;
-        }
+        .page-title p { color: var(--text-muted); font-size: 16px; font-weight: 400; }
 
-        .balance-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at center, var(--primary-glow) 0%, transparent 60%);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .balance-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .balance-label {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .balance-amount {
-            font-size: 42px;
-            font-weight: 700;
-            letter-spacing: -1px;
-            margin-bottom: 24px;
-        }
-
-        .balance-amount span {
-            font-size: 24px;
-            color: var(--text-muted);
-            font-weight: 400;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 12px;
-        }
-
+        /* Кнопки */
         .btn {
-            flex: 1;
-            padding: 14px;
-            border-radius: var(--radius-md);
-            border: none;
-            font-family: var(--font);
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
+            padding: 14px 28px; border-radius: var(--radius-md);
+            border: none; font-family: var(--font); font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: var(--transition);
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            position: relative; overflow: hidden;
         }
 
         .btn-primary {
-            background: var(--primary);
-            color: #fff;
-            box-shadow: 0 4px 15px var(--primary-glow);
+            background: var(--primary); color: #fff;
+            box-shadow: 0 4px 20px var(--primary-glow);
         }
+        .btn-primary:hover { background: #ff3399; transform: translateY(-2px); box-shadow: 0 8px 30px var(--primary-glow); }
+        .btn-primary:active { transform: translateY(0); }
 
-        .btn-primary:hover {
-            filter: brightness(1.1);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-main);
+        .btn-dark {
+            background: rgba(255, 255, 255, 0.05); color: var(--text-main);
             border: 1px solid var(--surface-border);
         }
+        .btn-dark:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
 
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
+        /* Сетка дашборда */
+        .dashboard-grid {
+            display: grid; grid-template-columns: 2fr 1fr; gap: 24px;
         }
 
-        /* --- Меню действий --- */
+        /* Карточка баланса */
+        .balance-widget {
+            background: var(--surface); border-radius: var(--radius-xl);
+            padding: 48px; border: 1px solid var(--surface-border);
+            position: relative; overflow: hidden;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: var(--transition);
+        }
+        .balance-widget:hover { border-color: rgba(255, 255, 255, 0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+        .balance-widget::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(255, 0, 127, 0.15) 0%, transparent 60%);
+            z-index: 0; pointer-events: none; filter: blur(40px);
+        }
+
+        .balance-info { position: relative; z-index: 1; }
+        .balance-label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; font-weight: 600; }
+        
+        .balance-value {
+            font-family: var(--font-display); font-size: 72px; font-weight: 800;
+            letter-spacing: -2px; line-height: 1;
+            display: flex; align-items: baseline; gap: 8px;
+        }
+        .balance-value span { font-size: 36px; color: var(--text-muted); font-weight: 600; }
+
+        .balance-widget .btn-group { display: flex; gap: 16px; margin-top: 40px; position: relative; z-index: 1; }
+
+        /* Статистика */
+        .stats-widget {
+            background: var(--surface); border-radius: var(--radius-xl);
+            padding: 40px; border: 1px solid var(--surface-border);
+            display: flex; flex-direction: column; justify-content: center; gap: 28px;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            transition: var(--transition);
+        }
+        .stats-widget:hover { border-color: rgba(255, 255, 255, 0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+        .stat-item { display: flex; justify-content: space-between; align-items: center; }
+        .stat-label { color: var(--text-muted); font-size: 15px; font-weight: 500; }
+        .stat-value { font-family: var(--font-display); font-size: 24px; font-weight: 700; }
+        .stat-value.primary { color: var(--primary); text-shadow: 0 0 15px var(--primary-glow); }
+
+        /* Заголовки секций */
         .section-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            padding-left: 4px;
-            display: flex;
-            justify-content: space-between;
+            font-family: var(--font-display); font-size: 24px; font-weight: 700;
+            margin-bottom: 24px; letter-spacing: -0.5px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .section-title::before { content: '◆'; color: var(--primary); font-size: 18px; }
+
+        /* Услуги */
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;
         }
 
-        .actions-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
+        .service-card {
+            background: var(--surface); border-radius: var(--radius-lg); padding: 32px;
+            border: 1px solid var(--surface-border); cursor: pointer;
+            transition: var(--transition); position: relative; overflow: hidden;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            display: flex; flex-direction: column;
         }
 
-        .action-item {
-            background: var(--surface);
-            border-radius: var(--radius-md);
-            padding: 20px;
-            border: 1px solid var(--surface-border);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            cursor: pointer;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+            opacity: 0; transition: var(--transition); z-index: 0;
         }
+        .service-card:hover::before { opacity: 1; }
 
-        .action-item:hover {
+        .service-card:hover {
             background: var(--surface-hover);
-            transform: translateY(-2px);
-            border-color: rgba(255, 0, 127, 0.3);
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--surface-border-hover);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px var(--primary-glow);
+            z-index: 2;
         }
 
-        .action-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.03);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 20px;
-            color: var(--primary);
+        .service-icon {
+            width: 56px; height: 56px; background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center;
+            font-size: 28px; color: var(--primary); margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative; z-index: 1;
         }
 
-        .action-title {
-            font-size: 15px;
-            font-weight: 600;
+        .service-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; position: relative; z-index: 1; }
+        .service-price { font-size: 15px; color: var(--text-muted); position: relative; z-index: 1; }
+        .service-price span { color: var(--text-main); font-weight: 600; }
+
+        /* Таблица заказов */
+        .orders-table-wrapper {
+            background: var(--surface); border-radius: var(--radius-lg);
+            border: 1px solid var(--surface-border); overflow: hidden;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
         }
 
-        .action-desc {
-            font-size: 12px;
-            color: var(--text-muted);
-            line-height: 1.4;
+        .orders-table { width: 100%; border-collapse: collapse; text-align: left; }
+
+        .orders-table th {
+            padding: 24px; font-size: 14px; color: var(--text-muted);
+            font-weight: 600; border-bottom: 1px solid var(--surface-border);
+            text-transform: uppercase; letter-spacing: 1px;
         }
 
-        /* --- Последние заказы --- */
-        .orders-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .order-item {
-            background: var(--surface);
-            border-radius: var(--radius-md);
-            padding: 16px;
-            border: 1px solid var(--surface-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: var(--transition);
-        }
-
-        .order-item:hover {
-            background: var(--surface-hover);
-        }
-
-        .order-info {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .order-name {
-            font-size: 14px;
+        .orders-table td {
+            padding: 24px; font-size: 15px; border-bottom: 1px solid var(--surface-border);
             font-weight: 500;
         }
+        .orders-table tr:last-child td { border-bottom: none; }
+        .orders-table tr { transition: var(--transition); }
+        .orders-table tr:hover { background: rgba(255, 255, 255, 0.02); }
 
-        .order-date {
-            font-size: 11px;
-            color: var(--text-muted);
+        .badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 600;
+        }
+        .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+        .badge-success { background: rgba(0, 255, 136, 0.1); color: #00ff88; }
+        .badge-success::before { background: #00ff88; box-shadow: 0 0 10px #00ff88; }
+        .badge-pending { background: rgba(255, 170, 0, 0.1); color: #ffaa00; }
+        .badge-pending::before { background: #ffaa00; box-shadow: 0 0 10px #ffaa00; }
+
+        /* ================= МОДАЛЬНЫЕ ОКНА ================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            display: flex; justify-content: center; align-items: center; z-index: 2000;
+            opacity: 0; pointer-events: none; transition: var(--transition);
+            padding: 24px;
         }
 
-        .order-status {
-            font-size: 12px;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 50px;
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+        .modal-content {
+            background: #0f0f13; border-radius: var(--radius-xl); padding: 48px;
+            width: 100%; max-width: 520px; border: 1px solid var(--surface-border);
+            transform: translateY(30px) scale(0.95); transition: var(--transition);
+            position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
         }
 
-        .status-active {
-            background: rgba(0, 255, 136, 0.1);
-            color: #00ff88;
+        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+
+        .modal-close {
+            position: absolute; top: 24px; right: 24px;
+            width: 36px; height: 36px; background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            cursor: pointer; color: var(--text-muted); transition: var(--transition); font-size: 16px;
+        }
+        .modal-close:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-main); transform: rotate(90deg); }
+
+        .modal-title { font-family: var(--font-display); font-size: 32px; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; }
+        .modal-desc { color: var(--text-muted); font-size: 16px; margin-bottom: 32px; }
+
+        .form-group { margin-bottom: 24px; }
+        .form-label { display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 10px; font-weight: 500; }
+        
+        .form-input {
+            width: 100%; padding: 18px 20px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--surface-border); border-radius: var(--radius-md);
+            color: #fff; font-family: var(--font); font-size: 16px; font-weight: 500;
+            outline: none; transition: var(--transition);
+        }
+        .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow); background: rgba(255,255,255,0.05); }
+
+        .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 32px; }
+        
+        .amount-btn {
+            padding: 16px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--surface-border); border-radius: var(--radius-md);
+            color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 16px;
+            cursor: pointer; transition: var(--transition);
+        }
+        .amount-btn:hover, .amount-btn.selected {
+            background: var(--primary); border-color: var(--primary); color: #fff;
+            box-shadow: 0 0 20px var(--primary-glow); transform: translateY(-2px);
         }
 
-        .status-pending {
-            background: rgba(255, 170, 0, 0.1);
-            color: #ffaa00;
+        /* ================= УВЕДОМЛЕНИЯ (TOAST) ================= */
+        .toast-container {
+            position: fixed; bottom: 32px; right: 32px; z-index: 3000;
+            display: flex; flex-direction: column; gap: 12px; pointer-events: none;
         }
 
-        /* --- Нижняя навигация (мобильная) --- */
-        .bottom-nav {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(18, 18, 18, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 8px;
-            border-radius: 50px;
-            display: flex;
-            gap: 8px;
-            border: 1px solid var(--surface-border);
-            z-index: 100;
+        .toast {
+            background: var(--surface); border: 1px solid var(--surface-border);
+            padding: 16px 24px; border-radius: var(--radius-md);
+            color: #fff; font-size: 15px; font-weight: 500;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex; align-items: center; gap: 12px;
+            animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            pointer-events: all;
+        }
+        .toast-icon { color: var(--primary); font-size: 20px; }
+
+        /* ================= АДАПТИВНОСТЬ ================= */
+        @media (max-width: 1024px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .balance-value { font-size: 56px; }
+            .balance-widget { padding: 32px; }
+            .stats-widget { padding: 32px; }
         }
 
-        .nav-item {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: var(--text-muted);
-            font-size: 20px;
-            cursor: pointer;
-            transition: var(--transition);
+        @media (max-width: 768px) {
+            .container { padding: 120px 20px 60px; gap: 32px; }
+            .page-title h1 { font-size: 36px; }
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .balance-widget .btn-group { flex-direction: column; }
+            .balance-value { font-size: 48px; }
+            .orders-table th:nth-child(2), .orders-table td:nth-child(2) { display: none; }
+            .modal-content { padding: 32px; }
+            .amount-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-content { padding: 0 20px; }
         }
 
-        .nav-item.active {
-            background: var(--primary);
-            color: #fff;
-            box-shadow: 0 0 15px var(--primary-glow);
-        }
-
-        .nav-item:not(.active):hover {
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        /* Отступ для мобильной навигации */
-        main {
-            padding-bottom: 100px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 2px solid var(--bg); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
     </style>
 </head>
 <body>
 
-    <div class="app-container">
-        
-        <!-- Шапка -->
-        <header>
+    <!-- Навигация -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-content">
             <div class="logo">
-                <span>◆</span> EasyHype
+                <div class="logo-icon">◆</div>
+                EasyHype
             </div>
-            <div class="user-profile">
-                <div class="avatar">A</div>
-                <div class="user-info">
-                    <span class="user-name">Admin</span>
-                    <span class="user-balance">ID: 7968...</span>
+            <div class="nav-links">
+                <a class="nav-link active">Дашборд</a>
+                <a class="nav-link">Услуги</a>
+                <a class="nav-link">Мои заказы</a>
+                <a class="nav-link">Поддержка</a>
+            </div>
+            <div class="nav-actions">
+                <div class="user-pill" onclick="showToast('Профиль пользователя')">
+                    <div class="avatar">A</div>
+                    <div class="user-balance">1 500 ₽</div>
                 </div>
             </div>
-        </header>
-
-        <main>
-            <!-- Карточка баланса -->
-            <section class="balance-card">
-                <div class="balance-content">
-                    <div class="balance-label">Ваш баланс</div>
-                    <div class="balance-amount">1 500 <span>₽</span></div>
-                    
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="alert('Переход к пополнению')">
-                            <span>+</span> Пополнить
-                        </button>
-                        <button class="btn btn-secondary" onclick="alert('История операций')">
-                            История
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Быстрые действия -->
-            <section>
-                <div class="section-title">Услуги</div>
-                <div class="actions-grid">
-                    <div class="action-item" onclick="alert('Переход к заказу')">
-                        <div class="action-icon">✦</div>
-                        <div class="action-title">Заказать</div>
-                        <div class="action-desc">Выбрать услугу и оформить заказ</div>
-                    </div>
-                    <div class="action-item" onclick="alert('Реферальная программа')">
-                        <div class="action-icon">❖</div>
-                        <div class="action-title">Рефералы</div>
-                        <div class="action-desc">Получайте 10% с пополнений</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Последние заказы -->
-            <section>
-                <div class="section-title">
-                    Мои заказы
-                    <span style="color: var(--primary); cursor: pointer; font-size: 12px;" onclick="alert('Все заказы')">Все</span>
-                </div>
-                <div class="orders-list">
-                    <div class="order-item">
-                        <div class="order-info">
-                            <span class="order-name">Telegram Подписчики</span>
-                            <span class="order-date">Сегодня, 14:30 · 1000 шт.</span>
-                        </div>
-                        <div class="order-status status-active">Выполнен</div>
-                    </div>
-                    <div class="order-item">
-                        <div class="order-info">
-                            <span class="order-name">Instagram Лайки</span>
-                            <span class="order-date">Вчера, 18:20 · 500 шт.</span>
-                        </div>
-                        <div class="order-status status-pending">В работе</div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-    </div>
-
-    <!-- Нижняя навигация -->
-    <nav class="bottom-nav">
-        <div class="nav-item active" onclick="alert('Главная')">◆</div>
-        <div class="nav-item" onclick="alert('Заказы')">▤</div>
-        <div class="nav-item" onclick="alert('Поддержка')">✆</div>
+        </div>
     </nav>
 
+    <!-- Контент -->
+    <main class="container">
+        
+        <header class="page-header animate-on-scroll">
+            <div class="page-title">
+                <h1>Обзор</h1>
+                <p>Управляйте балансом и заказами в одном месте</p>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('topupModal')">
+                <span>+</span> Пополнить баланс
+            </button>
+        </header>
+
+        <div class="dashboard-grid animate-on-scroll">
+            <div class="balance-widget">
+                <div class="balance-info">
+                    <div class="balance-label">Текущий баланс</div>
+                    <div class="balance-value">1 500 <span>₽</span></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="openModal('topupModal')">Пополнить</button>
+                    <button class="btn btn-dark" onclick="showToast('История операций')">История</button>
+                </div>
+            </div>
+
+            <div class="stats-widget">
+                <div class="stat-item">
+                    <span class="stat-label">Всего заказов</span>
+                    <span class="stat-value">24</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">В работе</span>
+                    <span class="stat-value primary">2</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Выполнено</span>
+                    <span class="stat-value">22</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="animate-on-scroll">
+            <div class="section-title">Быстрый заказ</div>
+            <div class="services-grid">
+                <div class="service-card" onclick="openModal('orderModal')">
+                    <div class="service-icon">✦</div>
+                    <div class="service-name">Telegram Подписчики</div>
+                    <div class="service-price">от <span>0.50 ₽</span> / шт</div>
+                </div>
+                <div class="service-card" onclick="openModal('orderModal')">
+                    <div class="service-icon">✦</div>
+                    <div class="service-name">Instagram Лайки</div>
+                    <div class="service-price">от <span>0.10 ₽</span> / шт</div>
+                </div>
+                <div class="service-card" onclick="openModal('orderModal')">
+                    <div class="service-icon">✦</div>
+                    <div class="service-name">TikTok Просмотры</div>
+                    <div class="service-price">от <span>0.05 ₽</span> / шт</div>
+                </div>
+                <div class="service-card" onclick="openModal('orderModal')">
+                    <div class="service-icon">✦</div>
+                    <div class="service-name">YouTube Просмотры</div>
+                    <div class="service-price">от <span>0.20 ₽</span> / шт</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="animate-on-scroll">
+            <div class="section-title">Последние заказы</div>
+            <div class="orders-table-wrapper">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Услуга</th>
+                            <th>Ссылка</th>
+                            <th>Количество</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Telegram Подписчики</b></td>
+                            <td style="color: var(--text-muted);">t.me/example</td>
+                            <td>1 000</td>
+                            <td><span class="badge badge-success">Выполнен</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>Instagram Лайки</b></td>
+                            <td style="color: var(--text-muted);">instagram.com/p/...</td>
+                            <td>500</td>
+                            <td><span class="badge badge-pending">В работе</span></td>
+                        </tr>
+                        <tr>
+                            <td><b>TikTok Просмотры</b></td>
+                            <td style="color: var(--text-muted);">tiktok.com/@user/...</td>
+                            <td>10 000</td>
+                            <td><span class="badge badge-success">Выполнен</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Модалка: Пополнение -->
+    <div class="modal-overlay" id="topupModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('topupModal')">✕</div>
+            <div class="modal-title">Пополнение</div>
+            <div class="modal-desc">Выберите удобную сумму для зачисления</div>
+            
+            <div class="amount-grid">
+                <button class="amount-btn" onclick="selectAmount(this)">500 ₽</button>
+                <button class="amount-btn selected" onclick="selectAmount(this)">1 000 ₽</button>
+                <button class="amount-btn" onclick="selectAmount(this)">2 500 ₽</button>
+                <button class="amount-btn" onclick="selectAmount(this)">5 000 ₽</button>
+                <button class="amount-btn" onclick="selectAmount(this)">10 000 ₽</button>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Своя сумма</label>
+                <input type="number" class="form-input" placeholder="Введите сумму в рублях">
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; padding: 18px;" onclick="closeModal('topupModal'); showToast('Переход к оплате...');">Перейти к оплате</button>
+        </div>
+    </div>
+
+    <!-- Модалка: Заказ -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('orderModal')">✕</div>
+            <div class="modal-title">Новый заказ</div>
+            <div class="modal-desc">Telegram Подписчики (от 0.50 ₽/шт)</div>
+            
+            <div class="form-group">
+                <label class="form-label">Ссылка на аккаунт</label>
+                <input type="text" class="form-input" placeholder="https://t.me/username">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Количество</label>
+                <input type="number" class="form-input" placeholder="Например: 1000">
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; padding: 20px; background: rgba(255,255,255,0.03); border-radius: var(--radius-md); border: 1px solid var(--surface-border);">
+                <span style="color: var(--text-muted); font-weight: 500;">Итого:</span>
+                <span style="font-weight: 800; font-size: 20px; font-family: var(--font-display);">500 ₽</span>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; padding: 18px;" onclick="closeModal('orderModal'); showToast('Заказ успешно создан!');">Оплатить с баланса</button>
+        </div>
+    </div>
+
+    <!-- Контейнер для уведомлений -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ================= ЛОГИКА МОДАЛЬНЫХ ОКОН =================
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Закрытие по клику вне окна
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) closeModal(overlay.id);
+            });
+        });
+
+        // Выбор суммы
+        function selectAmount(btn) {
+            document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        // ================= УВЕДОМЛЕНИЯ (TOAST) =================
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span class="toast-icon">◆</span> ${message}`;
+            
+            container.appendChild(toast);
+
+            // Удаление через 3 секунды
+            setTimeout(() => {
+                toast.style.animation = 'toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) reverse forwards';
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // ================= АНИМАЦИИ ПРИ СКРОЛЛЕ =================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // ================= ЭФФЕКТ НАВИГАЦИИ ПРИ СКРОЛЛЕ =================
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 30) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
 </body>
 </html>
