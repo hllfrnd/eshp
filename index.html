@@ -3,45 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EasyHype — Premium SMM Panel</title>
-    <meta name="description" content="Современная панель для продвижения в социальных сетях">
-    
-    <!-- Шрифты -->
+    <title>EasyHype — Premium SMM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* ================= ПЕРЕМЕННЫЕ И СБРОС ================= */
         :root {
             --bg: #050508;
-            --bg-gradient: radial-gradient(circle at top right, rgba(255, 0, 127, 0.05), transparent 40%),
-                           radial-gradient(circle at bottom left, rgba(120, 0, 255, 0.05), transparent 40%);
-            --surface: rgba(18, 18, 24, 0.7);
-            --surface-hover: rgba(28, 28, 36, 0.8);
+            --bg-gradient: radial-gradient(circle at top right, rgba(255, 0, 127, 0.08), transparent 40%),
+                           radial-gradient(circle at bottom left, rgba(120, 0, 255, 0.06), transparent 40%);
+            --surface: rgba(18, 18, 24, 0.75);
+            --surface-hover: rgba(28, 28, 36, 0.85);
             --surface-border: rgba(255, 255, 255, 0.08);
             --surface-border-hover: rgba(255, 0, 127, 0.3);
             
             --primary: #ff007f;
-            --primary-glow: rgba(255, 0, 127, 0.3);
+            --primary-glow: rgba(255, 0, 127, 0.25);
             --accent: #7000ff;
             
             --text-main: #ffffff;
             --text-muted: #8b8b9a;
             
-            --radius-xl: 32px;
-            --radius-lg: 24px;
-            --radius-md: 16px;
-            --radius-sm: 12px;
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
             
             --font: 'Inter', sans-serif;
             --font-display: 'Manrope', sans-serif;
-            --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        
-        html { scroll-behavior: smooth; }
         
         body {
             background-color: var(--bg);
@@ -55,399 +47,231 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ================= АНИМАЦИИ ================= */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 0 0 var(--primary-glow); }
-            70% { box-shadow: 0 0 0 20px rgba(255, 0, 127, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 0, 127, 0); }
-        }
+        /* Анимации */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes toastIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 
-        @keyframes toastIn {
-            from { opacity: 0; transform: translateY(20px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
-
-        /* ================= ВЕРХНЯЯ НАВИГАЦИЯ ================= */
+        /* Навигация */
         .navbar {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            height: 84px;
-            display: flex;
-            justify-content: center;
-            z-index: 1000;
-            background: rgba(5, 5, 8, 0.6);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--surface-border);
-            transition: var(--transition);
+            position: fixed; top: 0; left: 0; right: 0; height: 72px;
+            display: flex; justify-content: center; z-index: 1000;
+            background: rgba(5, 5, 8, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--surface-border); transition: var(--transition);
         }
-
-        .navbar.scrolled {
-            background: rgba(5, 5, 8, 0.85);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-        }
+        .navbar.scrolled { background: rgba(5, 5, 8, 0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 
         .nav-content {
-            width: 100%;
-            max-width: 1280px;
-            padding: 0 32px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            width: 100%; max-width: 1200px; padding: 0 24px;
+            display: flex; justify-content: space-between; align-items: center;
         }
 
         .logo {
-            font-family: var(--font-display);
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-            transition: var(--transition);
+            font-family: var(--font-display); font-size: 20px; font-weight: 800;
+            display: flex; align-items: center; gap: 10px; cursor: pointer;
         }
-        .logo:hover { transform: scale(1.02); }
-
         .logo-icon {
-            width: 36px; height: 36px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: #fff;
-            border-radius: 10px;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 20px;
-            box-shadow: 0 0 25px var(--primary-glow);
+            width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px; display: flex; justify-content: center; align-items: center;
+            font-size: 16px; box-shadow: 0 0 20px var(--primary-glow);
         }
 
-        .nav-links {
-            display: flex;
-            gap: 40px;
-        }
-
+        .nav-links { display: flex; gap: 32px; }
         .nav-link {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            transition: var(--transition);
-            cursor: pointer;
-            position: relative;
+            color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: var(--transition); cursor: pointer; position: relative;
         }
-
-        .nav-link::after {
-            content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px;
-            background: var(--primary); transition: var(--transition); border-radius: 2px;
-        }
-
         .nav-link:hover, .nav-link.active { color: var(--text-main); }
-        .nav-link.active::after, .nav-link:hover::after { width: 100%; }
-
-        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .nav-link.active::after {
+            content: ''; position: absolute; bottom: -8px; left: 0; width: 100%; height: 2px;
+            background: var(--primary); border-radius: 2px;
+        }
 
         .user-pill {
-            display: flex; align-items: center; gap: 12px;
-            background: var(--surface); padding: 8px 20px 8px 8px;
+            display: flex; align-items: center; gap: 10px;
+            background: var(--surface); padding: 6px 16px 6px 6px;
             border-radius: 50px; border: 1px solid var(--surface-border);
             cursor: pointer; transition: var(--transition);
         }
         .user-pill:hover { background: var(--surface-hover); border-color: var(--surface-border-hover); }
-
         .avatar {
-            width: 36px; height: 36px; border-radius: 50%;
+            width: 32px; height: 32px; border-radius: 50%;
             background: linear-gradient(135deg, var(--primary), #ff5e00);
             display: flex; justify-content: center; align-items: center;
-            font-weight: 700; font-size: 15px;
+            font-weight: 700; font-size: 13px;
         }
+        .user-balance { font-size: 14px; font-weight: 600; font-family: var(--font-display); }
 
-        .user-balance { font-size: 15px; font-weight: 600; font-family: var(--font-display); }
-
-        /* ================= КОНТЕНТ ================= */
+        /* Контент */
         .container {
-            width: 100%; max-width: 1280px; margin: 0 auto;
-            padding: 140px 32px 80px;
-            display: flex; flex-direction: column; gap: 48px;
+            width: 100%; max-width: 1200px; margin: 0 auto;
+            padding: 100px 24px 60px; display: flex; flex-direction: column; gap: 32px;
             position: relative; z-index: 1;
         }
 
-        .page-header {
+        /* Приветствие и баланс */
+        .welcome-row {
             display: flex; justify-content: space-between; align-items: flex-end;
-            flex-wrap: wrap; gap: 24px;
+            flex-wrap: wrap; gap: 20px;
+            animation: fadeUp 0.6s ease-out;
         }
-
-        .page-title h1 {
-            font-family: var(--font-display); font-size: 48px; font-weight: 800;
-            letter-spacing: -1.5px; margin-bottom: 12px;
-            background: linear-gradient(180deg, #fff 0%, #888 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        .welcome-text h1 {
+            font-family: var(--font-display); font-size: 32px; font-weight: 800;
+            letter-spacing: -0.5px; margin-bottom: 4px;
         }
+        .welcome-text p { color: var(--text-muted); font-size: 14px; }
 
-        .page-title p { color: var(--text-muted); font-size: 16px; font-weight: 400; }
-
-        /* Кнопки */
-        .btn {
-            padding: 14px 28px; border-radius: var(--radius-md);
-            border: none; font-family: var(--font); font-size: 15px; font-weight: 600;
-            cursor: pointer; transition: var(--transition);
-            display: flex; justify-content: center; align-items: center; gap: 10px;
-            position: relative; overflow: hidden;
-        }
-
-        .btn-primary {
-            background: var(--primary); color: #fff;
-            box-shadow: 0 4px 20px var(--primary-glow);
-        }
-        .btn-primary:hover { background: #ff3399; transform: translateY(-2px); box-shadow: 0 8px 30px var(--primary-glow); }
-        .btn-primary:active { transform: translateY(0); }
-
-        .btn-dark {
-            background: rgba(255, 255, 255, 0.05); color: var(--text-main);
-            border: 1px solid var(--surface-border);
-        }
-        .btn-dark:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
-
-        /* Сетка дашборда */
-        .dashboard-grid {
-            display: grid; grid-template-columns: 2fr 1fr; gap: 24px;
-        }
-
-        /* Карточка баланса */
-        .balance-widget {
-            background: var(--surface); border-radius: var(--radius-xl);
-            padding: 48px; border: 1px solid var(--surface-border);
-            position: relative; overflow: hidden;
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            display: flex; flex-direction: column; justify-content: space-between;
-            transition: var(--transition);
-        }
-        .balance-widget:hover { border-color: rgba(255, 255, 255, 0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-
-        .balance-widget::before {
-            content: ''; position: absolute; top: -50%; right: -20%;
-            width: 600px; height: 600px;
-            background: radial-gradient(circle, rgba(255, 0, 127, 0.15) 0%, transparent 60%);
-            z-index: 0; pointer-events: none; filter: blur(40px);
-        }
-
-        .balance-info { position: relative; z-index: 1; }
-        .balance-label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; font-weight: 600; }
-        
-        .balance-value {
-            font-family: var(--font-display); font-size: 72px; font-weight: 800;
-            letter-spacing: -2px; line-height: 1;
-            display: flex; align-items: baseline; gap: 8px;
-        }
-        .balance-value span { font-size: 36px; color: var(--text-muted); font-weight: 600; }
-
-        .balance-widget .btn-group { display: flex; gap: 16px; margin-top: 40px; position: relative; z-index: 1; }
-
-        /* Статистика */
-        .stats-widget {
-            background: var(--surface); border-radius: var(--radius-xl);
-            padding: 40px; border: 1px solid var(--surface-border);
-            display: flex; flex-direction: column; justify-content: center; gap: 28px;
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            transition: var(--transition);
-        }
-        .stats-widget:hover { border-color: rgba(255, 255, 255, 0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-
-        .stat-item { display: flex; justify-content: space-between; align-items: center; }
-        .stat-label { color: var(--text-muted); font-size: 15px; font-weight: 500; }
-        .stat-value { font-family: var(--font-display); font-size: 24px; font-weight: 700; }
-        .stat-value.primary { color: var(--primary); text-shadow: 0 0 15px var(--primary-glow); }
-
-        /* Заголовки секций */
-        .section-title {
-            font-family: var(--font-display); font-size: 24px; font-weight: 700;
-            margin-bottom: 24px; letter-spacing: -0.5px;
+        .balance-pill {
             display: flex; align-items: center; gap: 12px;
+            background: var(--surface); padding: 10px 20px;
+            border-radius: var(--radius-lg); border: 1px solid var(--surface-border);
+            backdrop-filter: blur(10px);
         }
-        .section-title::before { content: '◆'; color: var(--primary); font-size: 18px; }
+        .balance-pill .label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .balance-pill .value { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+        .balance-pill .value span { color: var(--primary); }
 
-        /* Услуги */
+        /* Сетка популярных услуг (Компактная) */
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .section-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .section-title::before { content: '◆'; color: var(--primary); font-size: 12px; }
+
         .services-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+            animation: fadeUp 0.6s ease-out 0.1s both;
         }
 
         .service-card {
-            background: var(--surface); border-radius: var(--radius-lg); padding: 32px;
+            background: var(--surface); border-radius: var(--radius-lg); padding: 20px;
             border: 1px solid var(--surface-border); cursor: pointer;
             transition: var(--transition); position: relative; overflow: hidden;
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            display: flex; flex-direction: column;
+            backdrop-filter: blur(20px); display: flex; flex-direction: column; gap: 12px;
         }
-
-        .service-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
-            opacity: 0; transition: var(--transition); z-index: 0;
-        }
-        .service-card:hover::before { opacity: 1; }
-
         .service-card:hover {
-            background: var(--surface-hover);
-            transform: translateY(-8px) scale(1.02);
+            background: var(--surface-hover); transform: translateY(-4px);
             border-color: var(--surface-border-hover);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px var(--primary-glow);
-            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 15px var(--primary-glow);
         }
 
         .service-icon {
-            width: 56px; height: 56px; background: rgba(255, 255, 255, 0.03);
-            border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center;
-            font-size: 28px; color: var(--primary); margin-bottom: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            position: relative; z-index: 1;
+            width: 40px; height: 40px; background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px; display: flex; justify-content: center; align-items: center;
+            font-size: 18px; color: var(--primary); border: 1px solid rgba(255, 255, 255, 0.05);
         }
+        .service-name { font-size: 15px; font-weight: 600; }
+        .service-price { font-size: 13px; color: var(--text-muted); }
+        .service-price span { color: var(--text-main); font-weight: 500; }
 
-        .service-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; position: relative; z-index: 1; }
-        .service-price { font-size: 15px; color: var(--text-muted); position: relative; z-index: 1; }
-        .service-price span { color: var(--text-main); font-weight: 600; }
-
-        /* Таблица заказов */
-        .orders-table-wrapper {
-            background: var(--surface); border-radius: var(--radius-lg);
-            border: 1px solid var(--surface-border); overflow: hidden;
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        /* Форма быстрого заказа (В центре внимания) */
+        .quick-order-card {
+            background: var(--surface); border-radius: var(--radius-xl); padding: 28px;
+            border: 1px solid var(--surface-border); position: relative; overflow: hidden;
+            animation: fadeUp 0.6s ease-out 0.2s both;
+            backdrop-filter: blur(20px);
         }
-
-        .orders-table { width: 100%; border-collapse: collapse; text-align: left; }
-
-        .orders-table th {
-            padding: 24px; font-size: 14px; color: var(--text-muted);
-            font-weight: 600; border-bottom: 1px solid var(--surface-border);
-            text-transform: uppercase; letter-spacing: 1px;
+        .quick-order-card::before {
+            content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            z-index: 0; pointer-events: none; filter: blur(30px);
         }
+        .quick-order-content { position: relative; z-index: 1; }
 
-        .orders-table td {
-            padding: 24px; font-size: 15px; border-bottom: 1px solid var(--surface-border);
-            font-weight: 500;
-        }
-        .orders-table tr:last-child td { border-bottom: none; }
-        .orders-table tr { transition: var(--transition); }
-        .orders-table tr:hover { background: rgba(255, 255, 255, 0.02); }
-
-        .badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 600;
-        }
-        .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
-        .badge-success { background: rgba(0, 255, 136, 0.1); color: #00ff88; }
-        .badge-success::before { background: #00ff88; box-shadow: 0 0 10px #00ff88; }
-        .badge-pending { background: rgba(255, 170, 0, 0.1); color: #ffaa00; }
-        .badge-pending::before { background: #ffaa00; box-shadow: 0 0 10px #ffaa00; }
-
-        /* ================= МОДАЛЬНЫЕ ОКНА ================= */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            display: flex; justify-content: center; align-items: center; z-index: 2000;
-            opacity: 0; pointer-events: none; transition: var(--transition);
-            padding: 24px;
-        }
-
-        .modal-overlay.active { opacity: 1; pointer-events: all; }
-
-        .modal-content {
-            background: #0f0f13; border-radius: var(--radius-xl); padding: 48px;
-            width: 100%; max-width: 520px; border: 1px solid var(--surface-border);
-            transform: translateY(30px) scale(0.95); transition: var(--transition);
-            position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
-        }
-
-        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
-
-        .modal-close {
-            position: absolute; top: 24px; right: 24px;
-            width: 36px; height: 36px; background: rgba(255, 255, 255, 0.05);
-            border-radius: 50%; display: flex; justify-content: center; align-items: center;
-            cursor: pointer; color: var(--text-muted); transition: var(--transition); font-size: 16px;
-        }
-        .modal-close:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-main); transform: rotate(90deg); }
-
-        .modal-title { font-family: var(--font-display); font-size: 32px; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; }
-        .modal-desc { color: var(--text-muted); font-size: 16px; margin-bottom: 32px; }
-
-        .form-group { margin-bottom: 24px; }
-        .form-label { display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 10px; font-weight: 500; }
+        .order-form { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
         
-        .form-input {
-            width: 100%; padding: 18px 20px; background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--surface-border); border-radius: var(--radius-md);
-            color: #fff; font-family: var(--font); font-size: 16px; font-weight: 500;
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-left: 4px; }
+        
+        .form-input, .form-select {
+            width: 100%; padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--surface-border);
+            border-radius: var(--radius-md); color: #fff; font-family: var(--font); font-size: 14px;
             outline: none; transition: var(--transition);
+            appearance: none; -webkit-appearance: none;
         }
-        .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow); background: rgba(255,255,255,0.05); }
+        .form-input:focus, .form-select:focus {
+            border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); background: rgba(255,255,255,0.05);
+        }
+        .form-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238b8b9a' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 16px center; cursor: pointer;
+        }
+        .form-select option { background: #1a1a24; color: #fff; }
 
-        .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 32px; }
-        
-        .amount-btn {
-            padding: 16px; background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--surface-border); border-radius: var(--radius-md);
-            color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 16px;
+        .order-total {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px; background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-md); border: 1px dashed var(--surface-border);
+            margin-top: 8px;
+        }
+        .order-total .label { font-size: 14px; color: var(--text-muted); }
+        .order-total .amount { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+
+        .btn {
+            padding: 14px 24px; border-radius: var(--radius-md); border: none;
+            font-family: var(--font); font-size: 14px; font-weight: 600;
             cursor: pointer; transition: var(--transition);
+            display: flex; justify-content: center; align-items: center; gap: 8px;
         }
-        .amount-btn:hover, .amount-btn.selected {
-            background: var(--primary); border-color: var(--primary); color: #fff;
-            box-shadow: 0 0 20px var(--primary-glow); transform: translateY(-2px);
+        .btn-primary {
+            background: var(--primary); color: #fff; box-shadow: 0 4px 20px var(--primary-glow);
+            margin-top: 8px; width: 100%;
         }
+        .btn-primary:hover { background: #ff3399; transform: translateY(-2px); box-shadow: 0 8px 30px var(--primary-glow); }
 
-        /* ================= УВЕДОМЛЕНИЯ (TOAST) ================= */
-        .toast-container {
-            position: fixed; bottom: 32px; right: 32px; z-index: 3000;
-            display: flex; flex-direction: column; gap: 12px; pointer-events: none;
+        /* Мини-статистика */
+        .stats-row {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+            animation: fadeUp 0.6s ease-out 0.3s both;
         }
+        .stat-box {
+            background: var(--surface); border-radius: var(--radius-lg); padding: 16px;
+            border: 1px solid var(--surface-border); text-align: center;
+        }
+        .stat-box .num { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+        .stat-box .desc { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
 
+        /* Уведомления */
+        .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 3000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
         .toast {
             background: var(--surface); border: 1px solid var(--surface-border);
-            padding: 16px 24px; border-radius: var(--radius-md);
-            color: #fff; font-size: 15px; font-weight: 500;
+            padding: 14px 20px; border-radius: var(--radius-md);
+            color: #fff; font-size: 14px; font-weight: 500;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            display: flex; align-items: center; gap: 12px;
+            display: flex; align-items: center; gap: 10px;
             animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            pointer-events: all;
+            backdrop-filter: blur(20px); pointer-events: all;
         }
-        .toast-icon { color: var(--primary); font-size: 20px; }
+        .toast-icon { color: var(--primary); font-size: 18px; }
 
-        /* ================= АДАПТИВНОСТЬ ================= */
-        @media (max-width: 1024px) {
-            .dashboard-grid { grid-template-columns: 1fr; }
+        /* Адаптивность */
+        @media (max-width: 900px) {
             .nav-links { display: none; }
-            .balance-value { font-size: 56px; }
-            .balance-widget { padding: 32px; }
-            .stats-widget { padding: 32px; }
+            .container { padding: 90px 20px 40px; gap: 24px; }
+            .welcome-row { flex-direction: column; align-items: flex-start; }
+            .balance-pill { width: 100%; justify-content: space-between; }
         }
 
-        @media (max-width: 768px) {
-            .container { padding: 120px 20px 60px; gap: 32px; }
-            .page-title h1 { font-size: 36px; }
-            .page-header { flex-direction: column; align-items: flex-start; }
-            .balance-widget .btn-group { flex-direction: column; }
-            .balance-value { font-size: 48px; }
-            .orders-table th:nth-child(2), .orders-table td:nth-child(2) { display: none; }
-            .modal-content { padding: 32px; }
-            .amount-grid { grid-template-columns: repeat(2, 1fr); }
-            .nav-content { padding: 0 20px; }
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .service-card { padding: 16px; }
+            .service-name { font-size: 13px; }
+            .service-price { font-size: 12px; }
+            .quick-order-card { padding: 20px; }
+            .stats-row { grid-template-columns: 1fr; gap: 12px; }
+            .stat-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+            .stat-box .num { margin-bottom: 0; }
         }
 
-        /* Кастомный скроллбар */
-        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 2px solid var(--bg); }
-        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
     </style>
 </head>
 <body>
 
-    <!-- Навигация -->
     <nav class="navbar" id="navbar">
         <div class="nav-content">
             <div class="logo">
@@ -455,240 +279,166 @@
                 EasyHype
             </div>
             <div class="nav-links">
-                <a class="nav-link active">Дашборд</a>
-                <a class="nav-link">Услуги</a>
-                <a class="nav-link">Мои заказы</a>
-                <a class="nav-link">Поддержка</a>
+                <a class="nav-link active">Панель</a>
+                <a class="nav-link" onclick="showToast('Раздел в разработке')">Заказы</a>
+                <a class="nav-link" onclick="showToast('Раздел в разработке')">Поддержка</a>
             </div>
-            <div class="nav-actions">
-                <div class="user-pill" onclick="showToast('Профиль пользователя')">
-                    <div class="avatar">A</div>
-                    <div class="user-balance">1 500 ₽</div>
-                </div>
+            <div class="user-pill" onclick="showToast('Профиль')">
+                <div class="avatar">A</div>
+                <div class="user-balance">1 500 ₽</div>
             </div>
         </div>
     </nav>
 
-    <!-- Контент -->
     <main class="container">
         
-        <header class="page-header animate-on-scroll">
-            <div class="page-title">
-                <h1>Обзор</h1>
-                <p>Управляйте балансом и заказами в одном месте</p>
+        <!-- Приветствие -->
+        <div class="welcome-row">
+            <div class="welcome-text">
+                <h1>Привет, Admin 👋</h1>
+                <p>Готовы к новым вершинам?</p>
             </div>
-            <button class="btn btn-primary" onclick="openModal('topupModal')">
-                <span>+</span> Пополнить баланс
-            </button>
-        </header>
-
-        <div class="dashboard-grid animate-on-scroll">
-            <div class="balance-widget">
-                <div class="balance-info">
-                    <div class="balance-label">Текущий баланс</div>
-                    <div class="balance-value">1 500 <span>₽</span></div>
-                </div>
-                <div class="btn-group">
-                    <button class="btn btn-primary" onclick="openModal('topupModal')">Пополнить</button>
-                    <button class="btn btn-dark" onclick="showToast('История операций')">История</button>
-                </div>
+            <div class="balance-pill">
+                <span class="label">Баланс</span>
+                <span class="value"><span>1 500</span> ₽</span>
             </div>
+        </div>
 
-            <div class="stats-widget">
-                <div class="stat-item">
-                    <span class="stat-label">Всего заказов</span>
-                    <span class="stat-value">24</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">В работе</span>
-                    <span class="stat-value primary">2</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Выполнено</span>
-                    <span class="stat-value">22</span>
+        <!-- Быстрый заказ (Главный блок) -->
+        <div class="quick-order-card">
+            <div class="quick-order-content">
+                <div class="section-title" style="margin-bottom: 4px;">Быстрый заказ</div>
+                <p style="font-size: 13px; color: var(--text-muted);">Выберите услугу и оформите заказ в пару кликов</p>
+                
+                <div class="order-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Услуга</label>
+                            <select class="form-select" id="serviceSelect" onchange="updatePrice()">
+                                <option value="0.5" data-min="100">Telegram Подписчики</option>
+                                <option value="0.1" data-min="50">Instagram Лайки</option>
+                                <option value="0.05" data-min="500">TikTok Просмотры</option>
+                                <option value="0.2" data-min="100">YouTube Просмотры</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Количество</label>
+                            <input type="number" class="form-input" id="quantityInput" value="1000" min="1" oninput="updatePrice()">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Ссылка</label>
+                        <input type="text" class="form-input" placeholder="https://t.me/username или ссылка на пост">
+                    </div>
+
+                    <div class="order-total">
+                        <span class="label">Итого к оплате</span>
+                        <span class="amount" id="totalPrice">500 ₽</span>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="placeOrder()">Оплатить с баланса</button>
                 </div>
             </div>
         </div>
 
-        <section class="animate-on-scroll">
-            <div class="section-title">Быстрый заказ</div>
+        <!-- Популярные услуги -->
+        <div>
+            <div class="section-header">
+                <div class="section-title">Популярное</div>
+            </div>
             <div class="services-grid">
-                <div class="service-card" onclick="openModal('orderModal')">
+                <div class="service-card" onclick="showToast('Выбрана услуга: Telegram Подписчики')">
                     <div class="service-icon">✦</div>
                     <div class="service-name">Telegram Подписчики</div>
                     <div class="service-price">от <span>0.50 ₽</span> / шт</div>
                 </div>
-                <div class="service-card" onclick="openModal('orderModal')">
+                <div class="service-card" onclick="showToast('Выбрана услуга: Instagram Лайки')">
                     <div class="service-icon">✦</div>
                     <div class="service-name">Instagram Лайки</div>
                     <div class="service-price">от <span>0.10 ₽</span> / шт</div>
                 </div>
-                <div class="service-card" onclick="openModal('orderModal')">
+                <div class="service-card" onclick="showToast('Выбрана услуга: TikTok Просмотры')">
                     <div class="service-icon">✦</div>
                     <div class="service-name">TikTok Просмотры</div>
                     <div class="service-price">от <span>0.05 ₽</span> / шт</div>
                 </div>
-                <div class="service-card" onclick="openModal('orderModal')">
+                <div class="service-card" onclick="showToast('Выбрана услуга: YouTube Просмотры')">
                     <div class="service-icon">✦</div>
                     <div class="service-name">YouTube Просмотры</div>
                     <div class="service-price">от <span>0.20 ₽</span> / шт</div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <section class="animate-on-scroll">
-            <div class="section-title">Последние заказы</div>
-            <div class="orders-table-wrapper">
-                <table class="orders-table">
-                    <thead>
-                        <tr>
-                            <th>Услуга</th>
-                            <th>Ссылка</th>
-                            <th>Количество</th>
-                            <th>Статус</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><b>Telegram Подписчики</b></td>
-                            <td style="color: var(--text-muted);">t.me/example</td>
-                            <td>1 000</td>
-                            <td><span class="badge badge-success">Выполнен</span></td>
-                        </tr>
-                        <tr>
-                            <td><b>Instagram Лайки</b></td>
-                            <td style="color: var(--text-muted);">instagram.com/p/...</td>
-                            <td>500</td>
-                            <td><span class="badge badge-pending">В работе</span></td>
-                        </tr>
-                        <tr>
-                            <td><b>TikTok Просмотры</b></td>
-                            <td style="color: var(--text-muted);">tiktok.com/@user/...</td>
-                            <td>10 000</td>
-                            <td><span class="badge badge-success">Выполнен</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+        <!-- Статистика -->
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="num">24</div>
+                <div class="desc">Всего заказов</div>
             </div>
-        </section>
+            <div class="stat-box">
+                <div class="num" style="color: var(--primary);">2</div>
+                <div class="desc">В работе</div>
+            </div>
+            <div class="stat-box">
+                <div class="num">22</div>
+                <div class="desc">Выполнено</div>
+            </div>
+        </div>
 
     </main>
 
-    <!-- Модалка: Пополнение -->
-    <div class="modal-overlay" id="topupModal">
-        <div class="modal-content">
-            <div class="modal-close" onclick="closeModal('topupModal')">✕</div>
-            <div class="modal-title">Пополнение</div>
-            <div class="modal-desc">Выберите удобную сумму для зачисления</div>
-            
-            <div class="amount-grid">
-                <button class="amount-btn" onclick="selectAmount(this)">500 ₽</button>
-                <button class="amount-btn selected" onclick="selectAmount(this)">1 000 ₽</button>
-                <button class="amount-btn" onclick="selectAmount(this)">2 500 ₽</button>
-                <button class="amount-btn" onclick="selectAmount(this)">5 000 ₽</button>
-                <button class="amount-btn" onclick="selectAmount(this)">10 000 ₽</button>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Своя сумма</label>
-                <input type="number" class="form-input" placeholder="Введите сумму в рублях">
-            </div>
-
-            <button class="btn btn-primary" style="width: 100%; padding: 18px;" onclick="closeModal('topupModal'); showToast('Переход к оплате...');">Перейти к оплате</button>
-        </div>
-    </div>
-
-    <!-- Модалка: Заказ -->
-    <div class="modal-overlay" id="orderModal">
-        <div class="modal-content">
-            <div class="modal-close" onclick="closeModal('orderModal')">✕</div>
-            <div class="modal-title">Новый заказ</div>
-            <div class="modal-desc">Telegram Подписчики (от 0.50 ₽/шт)</div>
-            
-            <div class="form-group">
-                <label class="form-label">Ссылка на аккаунт</label>
-                <input type="text" class="form-input" placeholder="https://t.me/username">
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Количество</label>
-                <input type="number" class="form-input" placeholder="Например: 1000">
-            </div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; padding: 20px; background: rgba(255,255,255,0.03); border-radius: var(--radius-md); border: 1px solid var(--surface-border);">
-                <span style="color: var(--text-muted); font-weight: 500;">Итого:</span>
-                <span style="font-weight: 800; font-size: 20px; font-family: var(--font-display);">500 ₽</span>
-            </div>
-
-            <button class="btn btn-primary" style="width: 100%; padding: 18px;" onclick="closeModal('orderModal'); showToast('Заказ успешно создан!');">Оплатить с баланса</button>
-        </div>
-    </div>
-
-    <!-- Контейнер для уведомлений -->
     <div class="toast-container" id="toastContainer"></div>
 
     <script>
-        // ================= ЛОГИКА МОДАЛЬНЫХ ОКОН =================
-        function openModal(id) {
-            document.getElementById(id).classList.add('active');
-            document.body.style.overflow = 'hidden';
+        // Логика калькулятора
+        function updatePrice() {
+            const select = document.getElementById('serviceSelect');
+            const qtyInput = document.getElementById('quantityInput');
+            const totalEl = document.getElementById('totalPrice');
+            
+            const pricePerUnit = parseFloat(select.value);
+            const qty = parseInt(qtyInput.value) || 0;
+            
+            const total = (pricePerUnit * qty).toFixed(2);
+            // Красивое форматирование (убираем лишние нули)
+            totalEl.textContent = parseFloat(total).toLocaleString('ru-RU') + ' ₽';
         }
 
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('active');
-            document.body.style.overflow = '';
+        // Оформление заказа
+        function placeOrder() {
+            showToast('Заказ успешно создан! Ожидайте выполнения.');
+            // Здесь в будущем будет запрос к API
         }
 
-        // Закрытие по клику вне окна
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            overlay.addEventListener('click', (e) => {
-                if (e.target === overlay) closeModal(overlay.id);
-            });
-        });
-
-        // Выбор суммы
-        function selectAmount(btn) {
-            document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-        }
-
-        // ================= УВЕДОМЛЕНИЯ (TOAST) =================
+        // Уведомления
         function showToast(message) {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
             toast.className = 'toast';
             toast.innerHTML = `<span class="toast-icon">◆</span> ${message}`;
-            
             container.appendChild(toast);
 
-            // Удаление через 3 секунды
             setTimeout(() => {
-                toast.style.animation = 'toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) reverse forwards';
-                setTimeout(() => toast.remove(), 400);
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
             }, 3000);
         }
 
-        // ================= АНИМАЦИИ ПРИ СКРОЛЛЕ =================
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-
-        // ================= ЭФФЕКТ НАВИГАЦИИ ПРИ СКРОЛЛЕ =================
+        // Эффект навигации при скролле
         window.addEventListener('scroll', () => {
             const navbar = document.getElementById('navbar');
-            if (window.scrollY > 30) {
+            if (window.scrollY > 20) {
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
             }
         });
+
+        // Инициализация цены при загрузке
+        updatePrice();
     </script>
 </body>
 </html>
